@@ -68,19 +68,16 @@ This can be done via builtin-lsp, [lsp-config](https://github.com/neovim/nvim-ls
 
 > [lsp-config](https://github.com/neovim/nvim-lspconfig) example
 ```lua
-local nvim_lsp = require("lspconfig")
-
 local on_attach = function(client, bufnr)
   -- other stuff --
   require("tailwindcss-colors").buf_attach(bufnr)
 end
 
-nvim_lsp["tailwindcss"].setup({
-  -- other settings --
-  on_attach = on_attach,
+vim.lsp.config("tailwindcss", {
+    -- other settings --
+    on_attach = on_attach,
 })
 ```
-
 > [NvChad](https://github.com/NvChad/NvChad)
 
 If you use NvChad, you might have noticed that the lsp configuration already defines an on_attach function. 
